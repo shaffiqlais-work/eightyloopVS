@@ -1,0 +1,95 @@
+# Changelog — eightyloopVS
+
+All notable changes to **eightyloopVS** are documented in this file by version.
+
+---
+
+## [v1.1.6] — 2027-01-01 (Full-Control AI Director Toolbox — 22 MCP Tools)
+
+- **Zero Hidden Overrides (`schema.mjs`, `video-gen-wan2gp.mjs`, `orchestrator.mjs`, `universal-compiler.mjs`):** Added `directorOverride`, `keepVoiceExact`, `rawPrompt` (verbatim prompts without hidden suffixes/truncation), `negativePrompt`, `forceModel`, `keyframeModel` (`"none"` supported), `steps`, `guidanceScale`, `flowShift`, `resolution`, `videoLength`, `seed`, `chainKeyframe`, `initImagePath`, `refImagePaths`, `bible.keyframeAnchorMode`, `bible.customCss`, per-scene `customHtml`/`customCss`/`rawHtmlMode`, and `meta.preserveCustomIndexHtml`.
+- **3 New Brain-Control MCP Tools (`director-toolbox.mjs`, `eightyloop-mcp.mjs` — 22 tools total):**
+  - `eightyloop_preview_scene`: Fast 2–4s live headless Chrome/Edge frame inspection (inline JPEG frames + raw keyframe + JS/HTTP error diagnostics) without rendering a full MP4.
+  - `eightyloop_system_control`: Live GPU VRAM/RAM/disk/process/log `diagnostics`, `free_vram`, `restart_studio`, `clear_cache`, `download_model`, and `check_project`.
+  - `eightyloop_project_files`: Sandboxed `list`/`read`/`write`/`delete` inside `projects/<slug>/` with automatic `index.html` protection.
+- **Fast Single-Scene Iteration (`prepare_media`, `job-worker.mjs`):** Supports `sceneIndex`/`sceneIndices`, `forceRegenerate`, `skipVoice`, `skipMedia`, and `skipKeyframeBible`.
+- **Verified:** `director-full-control.test.mjs` (30/30 passed on dev + packaged `.exe`), `scene-model-hints.test.mjs` (24/24 passed), and reliability regression suite (18/18 passed).
+
+---
+
+## [v1.1.5] — 2027-01-01 (AI Brain Chooses Shot Role & Specialist Model)
+
+- **Per-scene `shotRole` + `wanModel` via MCP (`eightyloop-mcp.mjs`, `core/scene-model-hints.mjs`):** `eightyloop_create_project` and `eightyloop_update_project` accept and validate both fields; unknown roles / models not installed on this PC fall back to the role default and are reported as `modelWarnings` / `validationWarnings` with a `modelPlan` showing the model that will run. `eightyloop_get_status` exposes `sceneModelOptions`.
+- **Cache correctness (`orchestrator.mjs`):** a scene's explicit model is part of the media cache signature, so changing the model regenerates the clip.
+- **Update popup (`electron-main.cjs`):** "Restart & Update / Later" dialog after an update downloads (deferred during active jobs).
+- **Tests:** `eightyloopVS/tests/scene-model-hints.test.mjs` (24 checks incl. real MCP stdio).
+
+---
+
+## [v1.1.4] — 2026-12-31 (Zero-Error Font Compiler & Clean Pre-Prepare Audio Status)
+
+- **Eliminated HyperFrames `font_family_without_font_face` Error (`universal-compiler.mjs`):** Copies and declares `@font-face` for all 4 bundled local fonts (`GaramondStudio`, `PressStart2P`, `PlusJakartaSans`, `IBMPlexMono`) and sanitizes undeclared OS font stacks (such as `Impact` / `Arial Black`), so `hyperframes check` passes with `lint.errorCount === 0` and `ok === true` on every compiled project.
+- **Clear Pre-Prepare Audio Status (`eightyloop-mcp.mjs`):** `eightyloop_update_project` now returns `hasVoiceAudio` and a clear `nextStep` when `public/audio/voice.wav` has not been synthesized yet, preventing false "missing audio" confusion before `eightyloop_prepare_media`.
+
+---
+
+## [v1.1.3] — 2026-12-31 (Live AI Streaming, Silent Python Runtime & Full Cancel Coverage)
+
+- **Real-Time AI Director SSE Streaming (`llm-harness.mjs`, `server.mjs`, `app.js`):** Streams live token & reasoning progress for OpenAI, Anthropic, Gemini, DeepSeek, Groq, OpenRouter, and ChatGPT Codex over SSE (`?stream=1`) with automatic JSON fallback and instant **✕ Stop** abort.
+- **Global Windows Silent Python Runtime (`eightyloopVS/core/py-runtime/sitecustomize.py`):** Automatically applies `subprocess.CREATE_NO_WINDOW` across bundled embedded Python, system Python, and upstream Wan2GP `.venv` Python so no third-party Python/FFmpeg/Git/HF subprocess flashes blank console windows on Windows.
+- **100% Orchestrator & Lab Route Cancellation Coverage:** Threaded `AbortSignal` into all remaining Blender 3D, RIFE upstream enhance, Playwright web capture, and talking-avatar voice guide steps in `orchestrator.mjs`, plus `AbortController` teardown on `/api/image-gen`, `/api/video-gen`, `/api/engines/setup`, `/api/engines/wan2gp/setup`, and `/api/engines/wan2gp/prefetch`.
+- **Focus-Safe Active-Project Live Reload (`app.js`):** Automatically reloads the currently open Studio Editor project when updated by Codex/Claude/MCP while deferring form redraws if you are actively typing in chat or Inspector inputs and preserving your selected scene.
+- **Live CUDA Flux 2 Keyframe Bible Verification:** Verified on GTX 1660 Ti (`flux2_klein_4b`, 2-scene documentary test) that multi-subject scenes run in 1 pass (`anchoredCount=0`) with distinct, subject-accurate keyframes and zero Scene 1 subject leakage.
+
+---
+
+## [v1.1.2] — 2026-12-31 (Windows Auto-Updating Baseline Release)
+
+> **Baseline Auto-Updater Release:** Users on `v1.1.0` or `v1.1.1` install `eightyloopVS-Setup-1.1.2.exe` once (all projects, settings, and downloaded models stay intact). From `v1.1.2` onward, future updates download silently in the background via `.blockmap` delta patches and install in **1 click ("Restart & Update")** inside the app.
+
+### Commercial Desktop & 1-Click Auto-Updates (Tier A)
+- **1-Click In-App Auto-Updater (`electron-updater` + GitHub Releases):** Silently checks GitHub Releases on launch & every 4 hours, downloads tiny `.blockmap` delta patches, and prompts to **Restart & Update** inside the Studio.
+- **"What's New" Release Notes Modal:** Automatically shows version highlights once after upgrading.
+- **Custom Frameless Windows 11 Dark Titlebar & Window Memory:** Dark studio header with native Windows 11 Snap Layouts plus automatic window size, position, monitor, and maximized state persistence.
+- **Sleep-Proof Renders & Taskbar Progress:** Prevents Windows sleep (`powerSaveBlocker`) during renders/downloads, shows live green progress on the taskbar icon, and fires native Windows export toast notifications with **Show in Folder**.
+- **Windows DPAPI Encrypted API Key Vault (`safeStorage`):** Encrypts saved BYOK API keys on disk via Windows DPAPI instead of plaintext JSON.
+- **Clean Child-Process Tree Teardown:** Tracks FFmpeg, WanGP Python, Blender, RIFE, and worker subprocesses and force-cleans entire process trees (`taskkill /T /F`) on quit/cancel for zero zombie VRAM.
+- **Rotating Local Logs & 1-Click Temp Cache Cleaner:** Writes 5 MB rotating logs to `%LOCALAPPDATA%\eightyloopVS\logs\main.log` with **Open Logs Folder**, plus 1-click **Clear Temp Cache** showing exact MB/GB reclaimed while protecting finished renders and AI models.
+
+### Security Hardening, OS Power Features & Release Pipeline (Tier B)
+- **Hardened Electron Sandbox, Navigation Guard & Strict CSP:** Enforces `sandbox: true` on all desktop windows, blocks unauthorized navigation via `will-navigate` guards, and sets `Content-Security-Policy` + `X-Content-Type-Options: nosniff`.
+- **Windows Taskbar Jump Lists:** Right-click the taskbar icon for 5 instant actions (*New Video Creation*, *Open Projects Gallery*, *Connect AI Director*, *Open Projects Folder*, *Open Diagnostic Logs*).
+- **Optional "Start with Windows" & Stable/Beta Channels:** Toggle Windows startup in Settings or the System Tray, and switch between **Stable (`latest`)** and **Beta (`beta`)** update channels.
+- **GitHub Actions CI/CD & Winget Manifests:** Automated syntax & verification workflow (`.github/workflows/release.yml`, code-signing ready) plus Microsoft `winget-pkgs` manifests with real SHA-256 (`npm run winget:manifest`).
+
+### MCP Reliability, Live AI Streaming & Runtime Fixes
+- **Process-Isolated MCP Workers & Live Progress Heartbeats (`job-worker.mjs`):** Heavy prepare/render jobs run in isolated worker processes with live progress heartbeats and instant cancellation (`eightyloop_cancel_job`), eliminating client timeouts across Claude Desktop, Codex, Cursor, Windsurf, and Antigravity.
+- **Instant Media Sync (`eightyloop_import_media`) & Live Studio Auto-Reload:** External AI clients can import custom plates, audio, subtitles, or finished MP4s directly into any project with live Studio reload.
+- **Zero Blank Console / HUD Flashes on Windows:** Hidden subprocess flags prevent FFmpeg, WanGP, Python, and floating HUD window flashes during rendering.
+- **Live In-App AI Director Streaming, 429 Retries & Stop Buttons:** Real-time SSE token streaming, automatic HTTP 429/529 backoff, infinite-loop protection, and in-app **Stop** buttons.
+- **Keyframe Bible Subject Lock Fix:** Multi-subject videos no longer repeat Scene 1 across later shots; Flux 2 subject chaining activates only when a shared character or uploaded product anchor applies.
+
+---
+
+## [v1.1.1] — 2026-12-31 (MCP Reliability & Diffusion Quality Update)
+
+- **Garbled-Text & Comic-Panel Guard:** Automatically strips all-caps titles, quoted narration/VO lines, questions, `Scene N` labels, and `SFX:` tags before sending prompts to Flux / Wan2GP / SD, and strengthens negative prompts to prevent gibberish text and comic-panel splits.
+- **Concurrent MCP JSON-RPC Dispatch:** `ping`, `get_project`, `update_project`, and `get_render_status` respond immediately even while GPU preparation or rendering is active.
+- **Non-Blocking Background `prepare_media` + Job Reuse:** `eightyloop_prepare_media` returns a `jobId` + live progress without hitting client timeouts, and `eightyloop_render_video` automatically queues behind active prepare jobs instead of repeating GPU work.
+- **Custom 2D/3D/Blender Preservation:** `eightyloop_update_project` and schema normalization preserve authored `customDrawJs`, `procedural-2d`, `procedural-3d`, and `blender-custom` scenes cleanly.
+- **Google Antigravity / Gemini CLI MCP Card:** Added 1-click Antigravity / Gemini CLI local stdio MCP connector with live handshake loading status.
+
+---
+
+## [v1.1.0] — 2026-12-30 (Hardware-Adaptive Multi-Model Stack & AI Showcase)
+
+- **Decoupled Hardware-Adaptive Neural Video Stack (`WanGP v24.11`):** Interactive NSIS installer tier picker (Auto / Base / Tier 2 / Tier 3 / Tier 4 / Full Stack + optional secondary drive), zero-Git portable `uv` + GPU-matched CUDA/PyTorch/Triton/NVFP4 installer, Flux 2 Klein 4B Keyframe Bible, Wan 2.2 TI2V 5B FastWan (`93f` native) + LiveVAE INT8, JoyAI-Echo 22B, LongCat-Avatar 1.6, LongCat-Video, Kandinsky 6 Lite, and MiniMax H3 FastH3 Omni.
+- **Reliability & Finishing Upgrades:** Fixed WanGP I2V start-image conditioning (`image_prompt_type: "S"`), OOM VMM + Profile 5 tiled VAE fail-safe retry, partial-batch clip preservation, style-aware Vulkan upscaling (`ArtCNN` for 2D/anime, `ewa_lanczos` for photoreal), and Commercial-Safe (Apache-2.0 / MIT) stack profile.
+- **Higgsfield-Style Showcase & Projects Galleries:** Curated Claude / ChatGPT / Gemini showcase videos with hover autoplay, fullscreen HD theater playback, and 1-click Recreate.
+- **ElevenLabs × Splice Audio & Voice Lab:** 54 offline Kokoro-82M voices + FX presets, zero-key multilingual voices, 30 music genres, and 200+ studio Foley SFX.
+- **Ultra-Slim Top-Flush Gaming HUD & Branded MCP `2025-11-25` Icons:** Always-on-top translucent render HUD when minimized/gaming plus embedded `eightyloopVS` icons across MCP server info and tools.
+
+---
+
+## [v1.0.0] — 2026-12-30 (Initial All-In-One Windows Desktop Studio)
+
+- Initial standalone packaged Windows Electron desktop release of **eightyloopVS** bundling HyperFrames 60FPS, Blender 5.3.1, FFmpeg 9.0, RIFE v4.6 Vulkan, Kokoro-82M (54 voices), studio music stems, 200+ SFX, 3D desktop splash screen, local MCP server, and 1-click AI connectors.
