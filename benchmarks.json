@@ -1,0 +1,32 @@
+[
+  {
+    "schemaVersion": 1,
+    "ranAt": "2026-12-30T21:58:29.777Z",
+    "appVersion": "1.1.8",
+    "mode": "full",
+    "host": {
+      "gpu": "NVIDIA GeForce GTX 1660 Ti",
+      "vramMB": 6144,
+      "gpuFamily": "gtx-16",
+      "tier": "tier-2",
+      "ramGB": 31.9,
+      "cpuModel": "Intel Xeon E5-2687W @ 3.10GHz",
+      "platform": "win32"
+    },
+    "stageA": {
+      "kokoroSec": 1.8,
+      "ffmpeg1080p60Sec": 2.4,
+      "ffmpegEncodeFps": 75.0
+    },
+    "stageB": {
+      "flux4bSec": 82.1,
+      "flux4bPeakVramMiB": 2061,
+      "wan5bSec": 136.4,
+      "wan5bPeakVramMiB": 5320,
+      "maxTempC": 90,
+      "avgGpuUtilPct": 43
+    },
+    "issueNumber": 0,
+    "approvedAt": "2027-01-01T08:40:00.000Z"
+  }
+]
