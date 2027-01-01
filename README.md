@@ -6,7 +6,7 @@ A 100% local-first (\) Windows desktop video studio powered by **your connected 
 
 ## Download Latest Windows Installer
 
-> **[Download Latest Release (eightyloopVS-Setup-1.1.8.exe) →](https://github.com/shaffiqlais-work/eightyloopVS/releases/latest)**
+> **[Download Latest Release (eightyloopVS-Setup-1.1.9.exe) →](https://github.com/shaffiqlais-work/eightyloopVS/releases/latest)**
 
 ### Highlights
 - **Streamlined 2-Step Installer & Zero-Duplicate PC Auto-Setup:** Bundles Electron, HyperFrames 60FPS, Blender 5.3.1, FFmpeg 9.0, RIFE v4.6 Vulkan, Kokoro-82M (54 voices), 30 music genres, and 200+ studio Foley SFX — and automatically scans your drives & existing WanGP / ComfyUI / HuggingFace folders to reuse installed models with **0 GB re-downloaded**.
