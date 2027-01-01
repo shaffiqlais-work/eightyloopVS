@@ -4,6 +4,12 @@ All notable changes to **eightyloopVS** are documented in this file by version.
 
 ---
 
+## [v1.1.12] — 2027-01-01 (True Silent 1-Click Auto-Updates)
+
+- **Silent 1-Click In-App Auto-Updates (`electron-main.cjs`):** Changed `autoUpdater.quitAndInstall(false, true)` to `autoUpdater.quitAndInstall(true, true)` across all update triggers so clicking **Restart & Update** upgrades silently in the background and relaunches `eightyloopVS` automatically without popping up the NSIS Setup Wizard.
+
+---
+
 ## [v1.1.11] — 2027-01-01 (Fixed PC Benchmark Tier/GPU Detection, Multi-Tier Stage B Models & Clearer RTX 50XX Tier Labels)
 
 - **Fixed PC Benchmark Tier & NVIDIA Detection (`pc-benchmark.mjs`, `server.mjs`):** Fixed `hw.quality.tier` / `hw.gpu.vendor` lookup so NVIDIA GPUs report their true Tier 2–4 and unlock full Stage B Neural GPU benchmarking instead of falling back to `tier-1` Core mode.
