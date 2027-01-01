@@ -4,6 +4,14 @@ All notable changes to **eightyloopVS** are documented in this file by version.
 
 ---
 
+## [v1.1.11] — 2027-01-01 (Fixed PC Benchmark Tier/GPU Detection, Multi-Tier Stage B Models & Clearer RTX 50XX Tier Labels)
+
+- **Fixed PC Benchmark Tier & NVIDIA Detection (`pc-benchmark.mjs`, `server.mjs`):** Fixed `hw.quality.tier` / `hw.gpu.vendor` lookup so NVIDIA GPUs report their true Tier 2–4 and unlock full Stage B Neural GPU benchmarking instead of falling back to `tier-1` Core mode.
+- **Multi-Tier Stage B Model Auto-Selection (`pc-benchmark.mjs`, `app.js`, `workers/benchmark-relay`):** Automatically benchmarks the PC's best already-cached keyframe + video specialist models (e.g. `flux2_klein_9b` + `minimax_h3_fasth3_omni_nvfp4` on RTX 50XX 16 GB+ with `0 GB` extra download) and reports the exact model IDs tested.
+- **Clearer RTX 50XX 16 GB NVFP4 & Tier 3/4 UI (`hardware-profiler.mjs`, `index.html`):** Clarified Tier 3 (`10–19 GB`) vs Tier 4 (`20 GB+` or `RTX 50XX 16 GB NVFP4`), removed the false `19 GB+` offload warning on RTX 5070 Ti/5080 NVFP4 packs, and styled benchmark action buttons to match the studio theme.
+
+---
+
 ## [v1.1.10] — 2027-01-01 (Hard Anti-Slideshow Motion Gate, RTX 50XX 4K60 Stall Fix & Redesigned Pixel-Studio Update UI)
 
 - **Hard Anti-Slideshow Gate (`eightyloop-mcp.mjs`, `media-lab-tools.mjs`):** `eightyloop_render_video` now blocks static still-image slideshows (`user-image` / `ai-art` without code animation) by default and instructs AI Directors to animate scenes with real Wan2GP I2V motion (`mediaType: "ai-video"` + `initImagePath`) or 60FPS `procedural-2d` / `procedural-3d` / `blender-custom` animation; `eightyloop_generate_media(kind="image", attachSceneIndex=...)` now sets `mediaType = 'ai-video'` automatically.
