@@ -4,6 +4,18 @@ All notable changes to **eightyloopVS** are documented in this file by version.
 
 ---
 
+## [v1.1.9] — 2027-01-01 (In-App PC Benchmark & 1-Click Community Proof Leaderboard)
+
+- **In-App Two-Stage PC Benchmark (`pc-benchmark.mjs`, `server.mjs`, `index.html`, `studio.css`, `app.js`):**
+  - **Stage A (Studio Core · ~20s · 0 GB):** Measures real FFmpeg `1080p60 libx264` encode speed (`fps` + wall time) and `Kokoro-82M` offline voice synthesis on any PC (Tier 1–4).
+  - **Stage B (Neural GPU · Optional):** Runs fixed-seed `Flux 2 Klein 4B` keyframe + `Wan 2.2 5B FastWan` clip while sampling live `nvidia-smi` telemetry (peak VRAM, GPU utilization, max temperature).
+  - **Missing-Model Popup:** Prompts users with exact missing GB and offers **Download & Auto-Start Benchmark** (reusing existing PC weights) or **Run Studio Core Only**.
+- **1-Click Community Submission & Auto-Updating Leaderboard (`workers/benchmark-relay`, `.github/workflows/benchmark-approve.yml`):**
+  - Submits strictly sanitized hardware + timing metrics (zero usernames, file paths, or API keys) in 1 click via Cloudflare Worker (`eightyloopvs-bench`) — no GitHub login required — with automatic fallback to pre-filled GitHub Issue, **Copy Markdown**, and **Save JSON**.
+  - Maintainer adds the `approved` label on GitHub to automatically publish the verified row to the public `README.md` Community Benchmarks leaderboard and `benchmarks.json`.
+
+---
+
 ## [v1.1.8] — 2027-01-01 (Built-In Automatic Visual Self-QC Loop, 1-Call Key-Scenes Preview & Real In-App Vision Eyes)
 
 - **Automatic Inline 12-Frame QC Sheet on Render Completion (`eightyloop-mcp.mjs`, `job-worker.mjs`):** `eightyloop_render_video` and `eightyloop_get_render_status` now automatically attach the compressed 12-frame QC contact sheet JPEG + `visualReviewChecklist` + active `recommendedNextStep` (`includeQcImage: true` by default) so vision AIs immediately see their finished video with zero extra tool calls.
