@@ -4,6 +4,16 @@ All notable changes to **eightyloopVS** are documented in this file by version.
 
 ---
 
+## [v1.1.8] — 2027-01-01 (Built-In Automatic Visual Self-QC Loop, 1-Call Key-Scenes Preview & Real In-App Vision Eyes)
+
+- **Automatic Inline 12-Frame QC Sheet on Render Completion (`eightyloop-mcp.mjs`, `job-worker.mjs`):** `eightyloop_render_video` and `eightyloop_get_render_status` now automatically attach the compressed 12-frame QC contact sheet JPEG + `visualReviewChecklist` + active `recommendedNextStep` (`includeQcImage: true` by default) so vision AIs immediately see their finished video with zero extra tool calls.
+- **1-Call Key-Scenes Multi-Preview + Live DOM Layout Audit (`director-toolbox.mjs`, `eightyloop-mcp.mjs`):** Calling `eightyloop_preview_scene({ slug })` without `sceneIndex` automatically samples up to 4 key scenes across the timeline in **one** 3s browser launch (also supports explicit `sceneIndices: [0, 3, 7]`) and runs live DOM checks (`layoutWarnings`, `frameDiagnostics`) for clipped/overflowing text, broken `<img>`, and unready `<video>` elements — benefiting both vision and text-only models.
+- **Real Multimodal Vision Eyes for In-App 24-Tool Agent (`llm-harness.mjs`):** Upgraded `runInAppMcpAgentTurn` (`maxSteps: 14`) so In-App Gemini, OpenAI, Anthropic Claude, Qwen-VL, and OpenRouter actually receive inline preview/QC images instead of discarded text placeholders, with automatic text-only safety for DeepSeek/non-vision models and HTTP 400 vision auto-fallback.
+- **Built-In Default Quality Workflow Everywhere (`eightyloop-mcp.mjs`, `llm-harness.mjs`, `app.js`):** Baked the automatic pre-render preview + post-render QC loop into MCP `initialize` `instructions`, active `recommendedNextStep` nudges on `set_world_2d` / `set_scene_animation` / `set_scene_3d` / `set_scene_blender` / `prepare_media` / `render_video`, the In-App 24-Tool Agent system prompt, and the 1-click **Copy HTTP Agent Guide**.
+- **Verified:** **81/81 E2E assertions passing** (`universal-24-tools-and-bugs.test.mjs` 27/27 including real Anthropic/OpenAI vision forwarding + DeepSeek text-only guard, `director-full-control.test.mjs` 30/30, `scene-model-hints.test.mjs` 24/24).
+
+---
+
 ## [v1.1.7] — 2027-01-01 (Universal 24-Tool AI Studio, Zero-Poll Token Saver & Zero-Duplicate PC Auto-Setup)
 
 - **Universal 24-Tool MCP Engine + Local HTTP Bridge + In-App 24-Tool Agent (`eightyloop-mcp.mjs`, `media-lab-tools.mjs`, `llm-harness.mjs`, `server.mjs`, `mcp-connectors.mjs`):**
