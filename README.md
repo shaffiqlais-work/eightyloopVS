@@ -30,5 +30,6 @@ Run **GPU & Engines -> Run PC Benchmark** inside eightyloopVS and click **Submit
 <!-- BENCHMARKS:START -->
 | GPU | VRAM | Tier | 1080p60 Encode | Kokoro Voice | Flux 2 4B Keyframe | Wan 2.2 5B Clip | Peak VRAM / Temp | App |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| NVIDIA GeForce RTX 5070 Ti | 16 GB | `tier-3` | 1.02s (176.5 fps) | 3s | — | — | — | v1.1.12 |
 | NVIDIA GeForce GTX 1660 Ti | 6 GB | `tier-2` | 2.4s (75 fps) | 1.8s | 82.1s | 136.4s | 5.2 GB / 90°C | v1.1.8 |
 <!-- BENCHMARKS:END -->
