@@ -4,6 +4,14 @@ All notable changes to **eightyloopVS** are documented in this file by version.
 
 ---
 
+## [v1.1.13] — 2027-01-02 (GPU-First Neural Cinema Rule, Clean Cut Audio & Fixed RTX 50XX Stage B Benchmark)
+
+- **GPU-First Neural Cinema Rule (`eightyloop-mcp.mjs`):** Removed the Three.js story recommendation from `eightyloop_get_3d_api` and added `CRITICAL NO-SLIDESHOW & GPU-FIRST CINEMA RULE` to MCP `initialize` `instructions` so AI Directors default to real Wan2GP `ai-video` neural cinema on Tier 2–4 GPUs instead of primitive blocky Three.js cubes.
+- **Clean Scene Transitions (`schema.mjs`):** Changed default scene transition SFX from `whoosh-anamorphic-fast` on every cut to `'none'` (keeping `impact-cinema-braam` on scene 1).
+- **Fixed Stage B Benchmark Runner (`pc-benchmark.mjs`):** Wired Stage B to our proven `generateKeyframeBibleBatchAsync` + `generateWan2gpVideoAsync` runners so RTX 50XX flagship models (`flux2_klein_9b` + `minimax_h3_fasth3_omni_nvfp4`) benchmark cleanly without exiting with code 1.
+
+---
+
 ## [v1.1.12] — 2027-01-01 (True Silent 1-Click Auto-Updates)
 
 - **Silent 1-Click In-App Auto-Updates (`electron-main.cjs`):** Changed `autoUpdater.quitAndInstall(false, true)` to `autoUpdater.quitAndInstall(true, true)` across all update triggers so clicking **Restart & Update** upgrades silently in the background and relaunches `eightyloopVS` automatically without popping up the NSIS Setup Wizard.
