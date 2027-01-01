@@ -4,6 +4,14 @@ All notable changes to **eightyloopVS** are documented in this file by version.
 
 ---
 
+## [v1.1.10] — 2027-01-01 (Hard Anti-Slideshow Motion Gate, RTX 50XX 4K60 Stall Fix & Redesigned Pixel-Studio Update UI)
+
+- **Hard Anti-Slideshow Gate (`eightyloop-mcp.mjs`, `media-lab-tools.mjs`):** `eightyloop_render_video` now blocks static still-image slideshows (`user-image` / `ai-art` without code animation) by default and instructs AI Directors to animate scenes with real Wan2GP I2V motion (`mediaType: "ai-video"` + `initImagePath`) or 60FPS `procedural-2d` / `procedural-3d` / `blender-custom` animation; `eightyloop_generate_media(kind="image", attachSceneIndex=...)` now sets `mediaType = 'ai-video'` automatically.
+- **Fixed Tier 3/4 (RTX 40XX / 50XX) 4K60 Scratch-Disk & Encoding Stalls (`orchestrator.mjs`):** Auto-selects fast native `1080p60` when free disk `< 45 GB` or timeline `> 25s`, switches 4K frame capture from uncompressed `png` to `jpeg` (10× smaller scratch space), and raises the render inactivity watchdog to `360s`.
+- **Redesigned Pixelated Bayer-Dithered "What's New" Modal (`index.html`, `studio.css`, `app.js`, `public/assets/whats-new-hero.jpg`):** Added custom Bayer-dithered obsidian-indigo cinema hero artwork, live 3D rotating pixelated `∞` logo canvas (`mountLoop3D`), numbered feature cards, and direct GitHub release notes link.
+
+---
+
 ## [v1.1.9] — 2027-01-01 (In-App PC Benchmark & 1-Click Community Proof Leaderboard)
 
 - **In-App Two-Stage PC Benchmark (`pc-benchmark.mjs`, `server.mjs`, `index.html`, `studio.css`, `app.js`):**
