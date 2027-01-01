@@ -20,3 +20,15 @@ A 100% local-first (\) Windows desktop video studio powered by **your connected 
 ## Release History
 
 See [CHANGELOG.md](./CHANGELOG.md) or browse [Releases](https://github.com/shaffiqlais-work/eightyloopVS/releases).
+
+---
+
+## Community Verified PC Benchmarks
+
+Run **GPU & Engines -> Run PC Benchmark** inside eightyloopVS and click **Submit to Community Benchmarks** (1 click, zero personal data) to add your PC to this live table!
+
+<!-- BENCHMARKS:START -->
+| GPU | VRAM | Tier | 1080p60 Encode | Kokoro Voice | Flux 2 4B Keyframe | Wan 2.2 5B Clip | Peak VRAM / Temp | App |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| NVIDIA GeForce GTX 1660 Ti | 6 GB | `tier-2` | 2.4s (75 fps) | 1.8s | 82.1s | 136.4s | 5.2 GB / 90°C | v1.1.8 |
+<!-- BENCHMARKS:END -->
