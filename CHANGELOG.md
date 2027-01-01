@@ -4,6 +4,19 @@ All notable changes to **eightyloopVS** are documented in this file by version.
 
 ---
 
+## [v1.1.7] — 2027-01-01 (Universal 24-Tool AI Studio, Zero-Poll Token Saver & Zero-Duplicate PC Auto-Setup)
+
+- **Universal 24-Tool MCP Engine + Local HTTP Bridge + In-App 24-Tool Agent (`eightyloop-mcp.mjs`, `media-lab-tools.mjs`, `llm-harness.mjs`, `server.mjs`, `mcp-connectors.mjs`):**
+  - **2 New Specialist Tools (24 total):** `eightyloop_generate_media` (voice line with `exactDurationSec`, 1–4 candidate images across seeds, standalone Wan2GP clip, 4K/60fps `capture-ui.mjs`) and `eightyloop_media_tools` (`probe` with raw-grayscale luma + EBU R128 LUFS, `extract_frames`, `trim_transform`, `enhance_60fps`, `concat_or_mux`).
+  - **100% Cross-Provider Strict Schemas & Dual Stdio Framing:** Audited every property across all 24 tools for Gemini, OpenAI/Codex, Anthropic, DeepSeek, and Qwen; fixed `chainKeyframe` type; stripped 204 KB duplicate icons from `tools/list` (`88.5%` smaller); added UTF-8 byte-accurate `Content-Length` + `\n` auto-detected stdio framing.
+  - **Universal Access Everywhere:** Added Streamable HTTP MCP & REST API (`GET/POST /mcp`, `GET /api/mcp/tools`, `POST /api/mcp/call`) with 1-click **Copy HTTP Agent Guide**, In-App **`🛠️ 24-Tool Agent`** mode across Gemini/OpenAI/Claude/DeepSeek/Qwen/Groq/OpenRouter/Ollama, **Alibaba Qwen (DashScope)** provider card, and 1-click MCP connectors for **Qwen Code CLI, Cline, Roo Code, and Continue** (10 connectors total).
+- **Zero-Poll Client-Aware Long-Hold (`eightyloop-mcp.mjs`):** Eliminates `get_render_status` polling token burn by holding `prepare_media`/`render_video` up to **240s–300s** (with 0-token progress heartbeats) on long-timeout MCP clients, HTTP `/mcp`, and In-App Agent, and **48s** (with ~75% smaller interim JSON) on Claude Desktop.
+- **14 Workflow & Reliability Fixes:** Surgical `scenePatches`/`sceneOps` (zero field wipes on partial updates), imported audio auto-lock (`customAudioLocked` + `skipPrepare`/`skipVoice`), `draftMode` tier fix, `forceRegenerate`/`onlyScenes` in 2D/3D/Vision stages, `<video> seeked` preview fix, Stage 2B param cache hash, `replaceRunning` job override, `clone_project`/`delete_project`, and zero blocking `*Sync` calls in `mcp-connectors.mjs`.
+- **Clean 2-Step ComfyUI-Style Setup & PC-Wide Zero-Duplicate Auto-Detection (`hardware-profiler.mjs`, `setup-wan2gp.mjs`, `setup-engines.mjs`, `image-gen.mjs`, `server.mjs`, `installer.nsh`, `index.html`, `studio.css`, `app.js`):** Streamlined installer launches into a branded full-screen setup view that scans drives & existing WanGP/ComfyUI/HuggingFace folders to reuse existing tools and weights automatically (`0 GB` re-downloaded).
+- **Verified:** **95/95 automated tests passing** (`universal-24-tools-and-bugs.test.mjs` 23/23, `director-full-control.test.mjs` 30/30, `scene-model-hints.test.mjs` 24/24, reliability regression suite 18/18) + fresh `EIGHTYLOOP_PACKAGED=1` PC-wide auto-detection check.
+
+---
+
 ## [v1.1.6] — 2027-01-01 (Full-Control AI Director Toolbox — 22 MCP Tools)
 
 - **Zero Hidden Overrides (`schema.mjs`, `video-gen-wan2gp.mjs`, `orchestrator.mjs`, `universal-compiler.mjs`):** Added `directorOverride`, `keepVoiceExact`, `rawPrompt` (verbatim prompts without hidden suffixes/truncation), `negativePrompt`, `forceModel`, `keyframeModel` (`"none"` supported), `steps`, `guidanceScale`, `flowShift`, `resolution`, `videoLength`, `seed`, `chainKeyframe`, `initImagePath`, `refImagePaths`, `bible.keyframeAnchorMode`, `bible.customCss`, per-scene `customHtml`/`customCss`/`rawHtmlMode`, and `meta.preserveCustomIndexHtml`.
