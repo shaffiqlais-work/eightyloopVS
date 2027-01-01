@@ -1,0 +1,122 @@
+name: Publish Approved PC Benchmark
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publish-benchmark:
+    if: github.event.label.name == 'approved' && (contains(github.event.issue.title, '[Benchmark]') || contains(github.event.issue.labels.*.name, 'benchmark-pending'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Maintainer Permission
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              username: context.actor
+            });
+            if (!['admin', 'write', 'maintain'].includes(data.permission)) {
+              core.setFailed(`Actor ${context.actor} lacks maintainer permission (${data.permission}).`);
+            }
+
+      - name: Checkout public releases repo
+        uses: actions/checkout@v4
+
+      - name: Parse Benchmark JSON & Update Leaderboard
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = context.payload.issue.body || '';
+            const m = body.match(/```json\s*([\s\S]*?)```/i);
+            if (!m) {
+              core.setFailed('No ```json benchmark block found in issue body.');
+              return;
+            }
+            const entry = JSON.parse(m[1]);
+            if (!entry.host || !entry.host.gpu || !entry.stageA) {
+              core.setFailed('Benchmark JSON missing host.gpu or stageA.');
+              return;
+            }
+            entry.issueNumber = context.payload.issue.number;
+            entry.approvedAt = new Date().toISOString();
+
+            const jsonPath = 'benchmarks.json';
+            let list = [];
+            if (fs.existsSync(jsonPath)) {
+              try { list = JSON.parse(fs.readFileSync(jsonPath, 'utf8')); } catch { list = []; }
+            }
+            if (!Array.isArray(list)) list = [];
+            list = list.filter(x => x.issueNumber !== entry.issueNumber);
+            list.push(entry);
+            // Sort highest VRAM first, then fastest Flux/1080p60 encode
+            list.sort((a, b) => (b.host?.vramMB || 0) - (a.host?.vramMB || 0) || (a.stageA?.ffmpeg1080p60Sec || 999) - (b.stageA?.ffmpeg1080p60Sec || 999));
+            fs.writeFileSync(jsonPath, JSON.stringify(list, null, 2) + '\n', 'utf8');
+
+            const fmtSec = v => (v !== null && v !== undefined && Number.isFinite(Number(v))) ? `${Number(v)}s` : '—';
+            const rows = [
+              '| GPU | VRAM | Tier | 1080p60 Encode | Kokoro Voice | Flux 2 4B Keyframe | Wan 2.2 5B Clip | Peak VRAM / Temp | App |',
+              '| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |'
+            ];
+            for (const r of list) {
+              const h = r.host || {};
+              const a = r.stageA || {};
+              const b = r.stageB || null;
+              const vram = (h.vramMB || 0) > 0 ? `${(h.vramMB / 1024).toFixed(0)} GB` : 'iGPU';
+              const enc = a.ffmpeg1080p60Sec ? `${a.ffmpeg1080p60Sec}s (${a.ffmpegEncodeFps || '—'} fps)` : '—';
+              const peakV = b ? Math.max(b.flux4bPeakVramMiB || 0, b.wan5bPeakVramMiB || 0) : 0;
+              const vt = b ? `${peakV ? (peakV / 1024).toFixed(1) + ' GB' : '—'} / ${b.maxTempC ? b.maxTempC + '°C' : '—'}` : '—';
+              rows.push(`| ${h.gpu} | ${vram} | \`${h.tier || '—'}\` | ${enc} | ${fmtSec(a.kokoroSec)} | ${b ? fmtSec(b.flux4bSec) : '—'} | ${b ? fmtSec(b.wan5bSec) : '—'} | ${vt} | v${r.appVersion || '1.1.9'} |`);
+            }
+
+            const block = `<!-- BENCHMARKS:START -->\n${rows.join('\n')}\n<!-- BENCHMARKS:END -->`;
+            const readmePath = 'README.md';
+            let readme = fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : '';
+            if (/<!-- BENCHMARKS:START -->[\s\S]*?<!-- BENCHMARKS:END -->/.test(readme)) {
+              readme = readme.replace(/<!-- BENCHMARKS:START -->[\s\S]*?<!-- BENCHMARKS:END -->/, block);
+            } else {
+              readme += `\n\n---\n\n## Community Verified PC Benchmarks\n\n${block}\n`;
+            }
+            fs.writeFileSync(readmePath, readme, 'utf8');
+
+      - name: Commit & Push Updated Leaderboard
+        run: |
+          git config user.name "eightyloopVS Bot"
+          git config user.email "bot@eightyloopvs.local"
+          git add benchmarks.json README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "docs(benchmarks): publish approved benchmark from #${{ github.event.issue.number }}"
+            git push
+          fi
+
+      - name: Confirm & Close Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              body: '✓ **Approved & published!** This verified benchmark is now live on the public `README.md` Community Benchmarks leaderboard and `benchmarks.json`.'
+            });
+            try {
+              await github.rest.issues.removeLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.issue.number,
+                name: 'benchmark-pending'
+              });
+            } catch {}
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              state: 'closed'
+            });
