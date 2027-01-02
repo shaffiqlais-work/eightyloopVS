@@ -4,6 +4,15 @@ All notable changes to **eightyloopVS** are documented in this file by version.
 
 ---
 
+## [v2.0.1] — 2027-01-02 (Automatic Video Prompt & Pipeline Inspector, Universal Project Auto-Sync & AI Director Attribution)
+
+- **Automatic `✦ Video Prompt` Full Pipeline & Spec Inspector (`video-prompt-spec.mjs`, `server.mjs`, `index.html`, `studio.css`, `app.js`):** Added the **Video Prompt** button across Studio Editor, Projects Gallery cards, and the Full Video Player modal (`GET /api/projects/:slug/video-prompt` + client fallback). Automatically reads `project.eloop.json`, embedded Wan2GP MP4 `format.tags.comment` JSON via bundled `ffprobe`, QC reports, reference sheets, and keyframe chains to display AI Director attribution, PC/GPU hardware specs, full model/pipeline parameters, shot chain table, post-processing/LUFS stats, complete copy-paste prompts, full Markdown export, and 1-click **Watch Full Video**.
+- **Universal Automatic Project & Render Sync (`schema.mjs`, `media-lab-tools.mjs`, `orchestrator.mjs`, `universal-compiler.mjs`, `eightyloop-mcp.mjs`):** Preserves `meta.importedRender`, `meta.importedDurationSec`, `meta.aiDirector`, and `meta.generationSpec` during schema normalization; auto-registers MP4 outputs written by `trim_transform`, `enhance_60fps`, `concat_or_mux`, `generate_media`, and `import_media(role="final-render")`; auto-extracts missing scene posters and preview audio; auto-embeds imported/rendered MP4s into preview when scenes have no clips; and upgrades preview playback (`syncPreviewVideos`, `loadedmetadata` seek retry, upcoming prefetch).
+- **Auto-Open Studio Editor, Smart Render Priority & AI Director Attribution (`server.mjs`, `eightyloop-mcp.mjs`, `app.js`):** Clicking Studio Editor with no project selected automatically opens your latest project; background sync detects newly created/overwritten renders; strictly newer renders automatically supersede stale `importedRender`/`*-dm.mp4` previews; real video/QC frames beat reference sheets for gallery thumbnails; and both MCP handshakes (`clientInfo` + optional `aiDirector` arg) and in-app chat/project creation automatically record AI Director attribution.
+- **Verified:** **109/109 automated tests passing** (`project-auto-sync.test.mjs` 27/27, `director-full-control.test.mjs` 30/30, `scene-model-hints.test.mjs` 24/24, `universal-24-tools-and-bugs.test.mjs` 28/28).
+
+---
+
 ## [v2.0.0] — 2027-01-02 (LTX 2.5 22B INT8 Native Audio Cinema Stack, Control Video Guides & Structured Prompt Support)
 
 - **LTX 2.5 22B INT8 Native Audio Stack (`hardware-profiler.mjs`, `video-gen-wan2gp.mjs`, `app.js`):** Added `ltx2_25_22B` (Dev 22B INT8) and `ltx2_25_22B_distilled` (Distilled 22B INT8) model specs, `ltx25-int8-action` download pack for 15 GB+ BF16 RTX GPUs, strict all-required-files cache validation, distilled 8-step ancestral solver presets (`1280×704` / `704×1280` / `1024×1024`, 121 frames), and automatic optimal-stack selection once cached.
