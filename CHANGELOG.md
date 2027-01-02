@@ -4,6 +4,15 @@ All notable changes to **eightyloopVS** are documented in this file by version.
 
 ---
 
+## [v2.0.0] — 2027-01-02 (LTX 2.5 22B INT8 Native Audio Cinema Stack, Control Video Guides & Structured Prompt Support)
+
+- **LTX 2.5 22B INT8 Native Audio Stack (`hardware-profiler.mjs`, `video-gen-wan2gp.mjs`, `app.js`):** Added `ltx2_25_22B` (Dev 22B INT8) and `ltx2_25_22B_distilled` (Distilled 22B INT8) model specs, `ltx25-int8-action` download pack for 15 GB+ BF16 RTX GPUs, strict all-required-files cache validation, distilled 8-step ancestral solver presets (`1280×704` / `704×1280` / `1024×1024`, 121 frames), and automatic optimal-stack selection once cached.
+- **End-to-End `controlVideoPath` Support (`schema.mjs`, `orchestrator.mjs`, `media-lab-tools.mjs`, `eightyloop-mcp.mjs`, `video-gen-wan2gp.mjs`):** Wired `controlVideoPath` through scene normalization, cache signatures, Media Lab, and MCP schemas into Wan2GP `video_prompt_type: 'V'` + `video_guide`.
+- **Multiline Structured `rawPrompt` Preservation (`video-gen-wan2gp.mjs`):** Preserves multiline structured prompt blocks (`subject_definitions:`, `summary:`, `integrated_multimodal_description:`) verbatim when `rawPrompt` is enabled instead of collapsing newlines into a single line.
+- **Standalone Resumable LTX 2.5 Downloader (`tools/ltx25_setup_download.py`):** Added resumable `curl.exe` weight downloader verifying exact Hugging Face file sizes for all 23 LTX 2.5 INT8 / Gemma4 / VAE / upscaler / IC-LoRA files.
+
+---
+
 ## [v1.1.13] — 2027-01-02 (GPU-First Neural Cinema Rule, Clean Cut Audio & Fixed RTX 50XX Stage B Benchmark)
 
 - **GPU-First Neural Cinema Rule (`eightyloop-mcp.mjs`):** Removed the Three.js story recommendation from `eightyloop_get_3d_api` and added `CRITICAL NO-SLIDESHOW & GPU-FIRST CINEMA RULE` to MCP `initialize` `instructions` so AI Directors default to real Wan2GP `ai-video` neural cinema on Tier 2–4 GPUs instead of primitive blocky Three.js cubes.
